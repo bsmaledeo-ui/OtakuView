@@ -1,0 +1,262 @@
+/* ============================================================
+   OtakuView — Top Rated Page Styles (top-rated.css)
+   ============================================================ */
+
+/* ── Podium Section (Top 3 cards) ──────────────────────────── */
+.podium-section {
+    margin-bottom: 64px;
+}
+
+/* The 3-column grid for the podium.
+   Rank 1 (center) is slightly wider than rank 2 and rank 3. */
+.podium-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 1fr;
+    gap: 16px;
+    align-items: end;             /* cards "sit" on the same bottom line */
+    max-width: 860px;
+    margin: 0 auto 60px;
+}
+
+/* Each podium card (shared styles for rank 1, 2, and 3) */
+.podium-card {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.podium-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+}
+
+/* Gold border glow for 1st place */
+.podium-card.rank-1 {
+    border-color: rgba(245, 158, 11, 0.4);
+    box-shadow: 0 0 24px rgba(245, 158, 11, 0.1);
+}
+
+/* Silver border for 2nd place */
+.podium-card.rank-2 {
+    border-color: rgba(148, 163, 184, 0.3);
+}
+
+/* Bronze border for 3rd place */
+.podium-card.rank-3 {
+    border-color: rgba(180, 83, 9, 0.3);
+}
+
+/* ── Podium Image ───────────────────────────────────────────── */
+/* FIXED: All podium images use the same fixed aspect ratio so
+   they stay the same height regardless of which card they are in.
+   object-fit: cover ensures no stretching/squishing. */
+.podium-img {
+    width: 100%;
+    aspect-ratio: 2 / 3;          /* standard anime poster ratio */
+    object-fit: cover;             /* crop to fill — no distortion */
+    display: block;
+}
+
+/* ── Podium Info (text below the image) ─────────────────────── */
+.podium-info {
+    padding: 14px 16px 16px;
+}
+
+/* The medal emoji (🥇 🥈 🥉) — kept visible on all 3 cards */
+.podium-medal {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.podium-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 6px;
+}
+
+/* Gold star color for rank 1 rating */
+.podium-rating {
+    font-size: 13px;
+    font-weight: 700;
+    color: #f59e0b;                /* gold  */
+}
+
+/* Silver color for rank 2 rating */
+.podium-card.rank-2 .podium-rating {
+    color: #94a3b8;
+}
+
+/* Bronze color for rank 3 rating */
+.podium-card.rank-3 .podium-rating {
+    color: #b45309;
+}
+
+/* ── Full Rankings Section (4th place onwards) ──────────────── */
+.ranked-section-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+}
+
+/* Each row in the full ranked list */
+/* FIXED: grid columns adjusted so the image column has a fixed
+   width that matches the actual image size set below. */
+.ranked-item {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 20px;
+    display: grid;
+    /* 80px  = rank number badge
+       200px = anime cover image (fixed, so all images align)
+       1fr   = text content fills the rest */
+    grid-template-columns: 80px 200px 1fr;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.ranked-item:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+}
+
+/* ── Rank Number Badge (e.g. #4, #5 …) ─────────────────────── */
+/* FIXED: Icons removed — only the rank number is shown here.
+   The medal icons (🥇🥈🥉) stay only on the podium cards above. */
+.rank-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+    font-family: 'Zen Dots', cursive;
+
+    /* Gradient text color matching the site theme */
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    padding: 0 16px;
+    flex-shrink: 0;
+}
+
+/* ── Rank Image (cover thumbnail) ──────────────────────────── */
+/* FIXED: width and height are both locked to the same size for
+   every row so all images are perfectly aligned. */
+.rank-image {
+    width: 200px;                  /* must match the grid column above */
+    height: 200px;                 /* fixed height = consistent alignment */
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.rank-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;             /* fill the box without distortion */
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.ranked-item:hover .rank-image img {
+    transform: scale(1.05);
+}
+
+/* ── Rank Content (title + excerpt + rating) ────────────────── */
+.rank-content {
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+}
+
+.rank-content h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.rank-content p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+/* ── Responsive: Tablet ─────────────────────────────────────── */
+@media (max-width: 1100px) {
+    /* Make the ranked rows narrower on smaller screens */
+    .ranked-item {
+        grid-template-columns: 60px 160px 1fr;
+    }
+
+    .rank-image {
+        width: 160px;
+        height: 160px;             /* keep it square on tablet */
+    }
+}
+
+/* ── Responsive: Mobile ─────────────────────────────────────── */
+@media (max-width: 768px) {
+    /* Stack the podium cards in 2 columns on mobile */
+    .podium-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;        /* reset alignment for 2-col layout */
+    }
+
+    /* Keep 1st place (center column) spanning full width on top */
+    .podium-card.rank-1 {
+        grid-column: 1 / -1;       /* stretch across both columns */
+        max-width: 340px;
+        margin: 0 auto 4px;
+    }
+
+    /* Ranked list: hide the image column on small screens */
+    .ranked-item {
+        grid-template-columns: 60px 1fr; /* no image column */
+    }
+
+    .rank-image {
+        display: none;             /* hide cover thumbnails on mobile */
+    }
+
+    .rank-badge {
+        font-size: 18px;
+        padding: 0 12px;
+    }
+
+    .rank-content {
+        padding: 16px 16px;
+    }
+
+    .rank-content h3 {
+        font-size: 16px;
+    }
+}
+
+/* ── Responsive: Very small screens ────────────────────────── */
+@media (max-width: 480px) {
+    /* Stack podium into a single column */
+    .podium-grid {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+
+    .podium-card.rank-1 {
+        grid-column: auto;
+        max-width: 100%;
+    }
+}

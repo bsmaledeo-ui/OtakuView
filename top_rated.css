@@ -1,0 +1,72 @@
+
+        Top-rated podium styles */
+        .podium-section {
+            margin-bottom: 64px;
+        }
+        .podium-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr 1fr;
+            gap: 16px;
+            align-items: end;
+            max-width: 860px;
+            margin: 0 auto 60px;
+        }
+        .podium-card {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--bg-elevated);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .podium-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 48px rgba(0,0,0,0.5);
+        }
+        .podium-card.rank-1 {
+            border-color: rgba(245,158,11,0.4);
+            box-shadow: 0 0 24px rgba(245,158,11,0.1);
+        }
+        .podium-card.rank-2 {
+            border-color: rgba(148,163,184,0.3);
+        }
+        .podium-card.rank-3 {
+            border-color: rgba(180,83,9,0.3);
+        }
+        .podium-img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            display: block;
+        }
+        .podium-info {
+            padding: 14px 16px 16px;
+        }
+        .podium-medal {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        .podium-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+        .podium-rating {
+            font-size: 13px;
+            font-weight: 700;
+            color: #f59e0b;
+        }
+        .podium-card.rank-2 .podium-rating { color: #94a3b8; }
+        .podium-card.rank-3 .podium-rating { color: #b45309; }
+
+        /* Ranked list below podium */
+        .ranked-section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
